@@ -1,5 +1,5 @@
-python3 -m venv {name}
-source {name}/bin/activate
+- python3 -m venv {name}
+- source {name}/bin/activate
 
 # Selenium CI/CD
 1. docker-compose up --build
