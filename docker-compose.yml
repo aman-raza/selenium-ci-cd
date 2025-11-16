@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  selenium:
+    image: selenium/standalone-chrome:latest
+    ports:
+      - '4444:4444'
+    shm_size: '2g'
+
+
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    depends_on:
+      - selenium
+    volumes:
+      - ./tests:/opt/tests
+      - ./reports:/opt/reports
+    environment:
+      - SELENIUM_HOST=selenium
+    entrypoint: ["/bin/bash","-c","pytest -q --html=/opt/reports/report.html --self-contained-html /opt/tests || true"]

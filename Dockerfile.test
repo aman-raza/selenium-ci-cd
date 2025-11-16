@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+WORKDIR /opt
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY tests /opt/tests
+COPY pages /opt/pages
+RUN mkdir -p /opt/reports
+CMD ["pytest","-q","--html=/opt/reports/report.html","--self-contained-html","/opt/tests"]
